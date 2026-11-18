@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Vastraangan favicon">
+  <rect width="64" height="64" rx="12" fill="#173c30"/>
+  <path d="M32 11c3 9 8 14 17 17-9 3-14 8-17 17-3-9-8-14-17-17 9-3 14-8 17-17Z" fill="#d8bd7f"/>
+  <circle cx="32" cy="28" r="5" fill="#f8f4e9"/>
+  <path d="M20 49h24" stroke="#f8f4e9" stroke-width="3" stroke-linecap="round"/>
+</svg>

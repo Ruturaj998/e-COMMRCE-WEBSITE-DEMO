@@ -6,6 +6,7 @@
 const CART_KEY = "vastraangan-cart";
 const WHATSAPP_NUMBER = "919999999999"; // Replace with the real number, including 91.
 const PLACEHOLDER_UPI_ID = "yourname@upi"; // Replace before accepting payments.
+const SITE_URL = "https://vastraangan.in"; // Update if the final domain changes.
 
 document.addEventListener("DOMContentLoaded", () => {
   setupMobileMenu();
@@ -81,7 +82,7 @@ function productCard(product) {
   return `
     <article class="product-card">
       <a class="product-card__image" href="product.html?id=${product.id}" aria-label="View ${product.name}">
-        <img src="${product.image}" alt="${product.name} in the Vastraangan ${product.categoryLabel} collection" loading="lazy">
+        <img src="${product.image}" alt="${product.name} in the Vastraangan ${product.categoryLabel} collection" loading="lazy" decoding="async">
         <span class="product-badge">${product.badge}</span>
       </a>
       <div class="product-card__content">
@@ -145,12 +146,27 @@ function renderProductPage() {
   if (!container) return;
   const id = Number(new URLSearchParams(window.location.search).get("id")) || 1;
   const product = PRODUCTS.find(item => item.id === id) || PRODUCTS[0];
-  document.title = `${product.name} | Vastraangan`;
+  const productUrl = `${SITE_URL}/product.html?id=${product.id}`;
+  const productImageUrl = `${SITE_URL}/${product.image}`;
+  const seoDescription = `Buy ${product.name} online in India for ${formatPrice(product.price)}. ${product.description} View sizes and order from Vastraangan.`;
+  document.title = `Buy ${product.name} Online India | Vastraangan`;
   const metaDescription = document.querySelector('meta[name="description"]');
-  if (metaDescription) metaDescription.content = `Shop ${product.name} at Vastraangan. ${product.description}`;
+  if (metaDescription) metaDescription.content = seoDescription;
+  setMetaContent('meta[property="og:title"]', `${product.name} | Vastraangan`);
+  setMetaContent('meta[property="og:description"]', seoDescription);
+  setMetaContent('meta[property="og:url"]', productUrl);
+  setMetaContent('meta[property="og:image"]', productImageUrl);
+  setMetaContent('meta[property="og:image:alt"]', `${product.name} from Vastraangan`);
+  setMetaContent('meta[name="twitter:title"]', `${product.name} | Vastraangan`);
+  setMetaContent('meta[name="twitter:description"]', seoDescription);
+  setMetaContent('meta[name="twitter:image"]', productImageUrl);
+  setMetaContent('meta[name="twitter:image:alt"]', `${product.name} from Vastraangan`);
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = productUrl;
+  addProductStructuredData(product, productUrl, productImageUrl);
   container.innerHTML = `
     <div class="product-detail__image-wrap">
-      <img class="product-detail__image" src="${product.image}" alt="Full view of ${product.name} from Vastraangan">
+      <img class="product-detail__image" src="${product.image}" alt="Full view of ${product.name} from Vastraangan" decoding="async" fetchpriority="high">
     </div>
     <div class="product-detail__content">
       <p class="eyebrow">${product.categoryLabel}</p>
@@ -214,7 +230,7 @@ function renderCart() {
     const product = PRODUCTS.find(productItem => productItem.id === item.id);
     return `
       <article class="cart-item">
-        <img src="${product.image}" alt="${product.name} in your shopping bag">
+        <img src="${product.image}" alt="${product.name} in your shopping bag" loading="lazy" decoding="async">
         <div class="cart-item__details">
           <h2>${product.name}</h2>
           <p>Size: ${item.size}</p>
@@ -324,4 +340,40 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
   setTimeout(() => toast.classList.remove("is-visible"), 2200);
+}
+
+function setMetaContent(selector, content) {
+  const element = document.querySelector(selector);
+  if (element) element.content = content;
+}
+
+function addProductStructuredData(product, productUrl, productImageUrl) {
+  const schemaElement = document.querySelector("#product-schema");
+  if (!schemaElement) return;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: product.name,
+    image: [productImageUrl],
+    description: product.description,
+    sku: `VAS-${String(product.id).padStart(3, "0")}`,
+    brand: {
+      "@type": "Brand",
+      name: "Vastraangan"
+    },
+    category: product.categoryLabel,
+    offers: {
+      "@type": "Offer",
+      url: productUrl,
+      priceCurrency: "INR",
+      price: product.price,
+      availability: "https://schema.org/InStock",
+      itemCondition: "https://schema.org/NewCondition",
+      seller: {
+        "@type": "Organization",
+        name: "Vastraangan"
+      }
+    }
+  };
+  schemaElement.textContent = JSON.stringify(schema);
 }
