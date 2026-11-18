@@ -1,0 +1,3 @@
+import type { MetadataRoute } from "next";
+import { getProducts } from "@/server/repositories/catalog-repository";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> { const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"; const staticPaths = ["", "/shop", "/about", "/contact", "/policies/shipping", "/policies/returns", "/policies/privacy", "/policies/terms"]; return [...staticPaths.map((path) => ({ url: `${base}${path}`, lastModified: new Date(), changeFrequency: path === "/shop" ? "weekly" as const : "monthly" as const })), ...(await getProducts()).map((product) => ({ url: `${base}/shop/${product.slug}`, lastModified: new Date(), changeFrequency: "weekly" as const }))]; }

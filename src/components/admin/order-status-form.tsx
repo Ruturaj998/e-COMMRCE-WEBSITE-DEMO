@@ -1,0 +1,4 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+export function OrderStatusForm({ id, current }: { id: string; current: string }) { const router = useRouter(); const [pending, setPending] = useState(false); return <form onSubmit={async (event) => { event.preventDefault(); setPending(true); const status = new FormData(event.currentTarget).get("status"); await fetch(`/api/admin/orders/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) }); setPending(false); router.refresh(); }} className="flex gap-2"><select name="status" defaultValue={current} className="min-h-11 border bg-white px-2">{["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"].map((status) => <option key={status}>{status}</option>)}</select><button disabled={pending} className="min-h-11 bg-heritage-900 px-3 text-sm font-semibold text-white">Update</button></form>; }

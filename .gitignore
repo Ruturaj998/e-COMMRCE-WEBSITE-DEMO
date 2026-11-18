@@ -18,5 +18,27 @@ Desktop.ini
 # Local preview and environment files
 .env
 .env.*
+!.env.example
 .openai/
+
+# Next.js and test output
+.next/
+out/
+coverage/
+test-results/
+playwright-report/
+
+# Dependencies and local environment
+node_modules/
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Prisma local databases
+*.db
+*.db-journal
+
+# TypeScript cache
+*.tsbuildinfo
 

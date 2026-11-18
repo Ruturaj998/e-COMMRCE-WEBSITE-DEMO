@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { AuthForm } from "@/components/storefront/auth-form";
+export default function RegisterPage() { return <main className="grid min-h-screen place-items-center bg-ivory px-4 py-16"><div className="w-full max-w-md bg-white p-8 shadow-soft"><Link href="/" className="font-serif text-2xl font-bold text-heritage-900"><span className="text-gold">✦</span> Vastraangan</Link><h1 className="mt-8 text-4xl">Create your account</h1><p className="mt-2 text-black/60">Save details and keep track of future orders.</p><AuthForm mode="register" /><p className="mt-6 text-center text-sm">Already registered? <Link href="/login" className="font-semibold underline">Sign in</Link></p></div></main>; }

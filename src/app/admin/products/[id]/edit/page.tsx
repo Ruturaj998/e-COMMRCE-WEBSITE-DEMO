@@ -1,0 +1,4 @@
+import { notFound } from "next/navigation";
+import { prisma } from "@/lib/db/prisma";
+import { ProductForm } from "@/components/admin/product-form";
+export default async function EditProductPage({ params }: { params: Promise<{ id: string }> }) { if (!process.env.DATABASE_URL) notFound(); const { id } = await params; const [product, categories] = await Promise.all([prisma.product.findUnique({ where: { id } }), prisma.category.findMany({ orderBy: { name: "asc" } })]); if (!product) notFound(); return <main className="p-4 lg:p-8"><p className="text-sm text-black/50">Dashboard / Products / Edit</p><h1 className="mt-2 text-3xl">Edit product</h1><ProductForm categories={categories} initial={{ id: product.id, name: product.name, slug: product.slug, description: product.description, categoryId: product.categoryId, status: product.status, featured: product.featured }} /></main>; }

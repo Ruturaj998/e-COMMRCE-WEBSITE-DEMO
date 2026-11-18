@@ -1,44 +1,74 @@
-# Vastraangan Ecommerce Website
+# Vastraangan Commerce
 
-Vastraangan is a mobile-first demo ecommerce website for an Indian fashion brand. It showcases women's ethnic wear, women's western wear, and men's clothing in a calm ivory and heritage-green visual style.
+A production-oriented full-stack ecommerce application for an Indian clothing brand with a premium storefront, customer accounts, database-backed ordering and a protected administration dashboard.
 
-## Features
+The original HTML/CSS/JavaScript website remains intact in `legacy-static/`. Its brand palette, typography, product catalogue, artwork and customer-facing structure were migrated into the new application.
 
-- Responsive home, shop, product, cart, about, and contact pages
-- Product filters and dynamic product details
-- Shopping cart saved in the browser with `localStorage`
-- Quantity updates, item removal, and automatic total calculation
-- WhatsApp checkout with pre-filled order details
-- UPI payment placeholder for future Razorpay integration
-- SEO titles, descriptions, and social-sharing tags
-- No frameworks, build tools, or package installation required
+## Stack
 
-## Technology
+- Next.js 15.5 App Router, React 19 and strict TypeScript
+- Tailwind CSS with local shadcn-style UI components
+- PostgreSQL and Prisma 6
+- Auth.js through `next-auth` credentials sessions
+- Zod, React Hook Form and Lucide icons
+- Vitest and Playwright
 
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Browser `localStorage`
+## Local setup
 
-## Preview Locally
+1. Install Node.js 20 or newer and PostgreSQL.
+2. Copy `.env.example` to `.env.local` and replace every placeholder.
+3. Install dependencies with `npm install`.
+4. Generate Prisma Client with `npm run prisma:generate`.
+5. Apply migrations with `npm run prisma:migrate`.
+6. Seed demo data with `npm run prisma:seed`.
+7. Start the app with `npm run dev`.
+8. Open `http://localhost:3000`.
 
-You can open `index.html` directly in a browser.
+## Demo administrator
 
-For a local web-server preview, open a terminal in this folder and run:
+The seed creates a clearly labelled demo account.
+
+- Email: `admin@vastraangan.demo`
+- Default password: `VastraanganDemo!2026`
+
+Set `DEMO_ADMIN_PASSWORD` before seeding to override it. Remove or rotate this account before production.
+
+## Commands
 
 ```bash
-python3 -m http.server 8000
+npm run dev
+npm run lint
+npm run typecheck
+npm test
+npm run test:e2e
+npm run build
+npm run prisma:generate
+npm run prisma:migrate
+npm run prisma:seed
 ```
 
-Then visit `http://localhost:8000` in your browser.
+Playwright browsers can be installed with `npx playwright install chromium`.
 
-## Important Demo Details
+## Demo mode
 
-The products, reviews, policies, WhatsApp number, email address, UPI ID, QR code, and images are demo content. Replace them with the client's final information before accepting real orders or payments.
+Without `DATABASE_URL`, the storefront uses the preserved 12-product demo catalogue. Cart and checkout remain demonstrable, but orders are not persisted, payment is never marked successful and shipping is never created. Authentication and administration require PostgreSQL.
 
-The editable product catalogue is stored in `js/products.js`. Store contact and payment placeholders are near the top of `js/main.js`.
+Razorpay and shipping providers are **NOT CONFIGURED**. No live credentials are included.
 
-## Deployment
+## Documentation
 
-This static website can be hosted on GitHub Pages, Netlify, Cloudflare Pages, or another static hosting service.
+- [Architecture](docs/ARCHITECTURE.md)
+- [Original audit](docs/AUDIT.md)
+- [Migration plan and result](docs/MIGRATION_PLAN.md)
+- [Database schema](docs/DATABASE_SCHEMA.md)
+- [API documentation](docs/API_DOCUMENTATION.md)
+- [Admin guide](docs/ADMIN_GUIDE.md)
+- [Deployment](docs/DEPLOYMENT.md)
+- [Testing](docs/TESTING.md)
+- [Security](docs/SECURITY.md)
+- [Demo guide](docs/DEMO_GUIDE.md)
+- [Production readiness](docs/PRODUCTION_READINESS.md)
 
+## Hosting change
+
+The migrated application needs a Node.js-capable host and PostgreSQL. GitHub remains suitable for source control, but GitHub Pages cannot run the server-side application.
