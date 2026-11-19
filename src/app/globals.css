@@ -7,5 +7,7 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; background: #fffdf8; color: #1d2924; font-family: var(--font-sans), sans-serif; }
 h1, h2, h3 { font-family: var(--font-serif), serif; }
+/* Keep long storefront sections cheap to paint on mobile until they enter the viewport. */
+main > section:not(:first-child) { content-visibility: auto; contain-intrinsic-size: 500px; }
 ::selection { background: #d8bd7f; color: #102d24; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }

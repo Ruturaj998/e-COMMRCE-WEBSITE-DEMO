@@ -10,6 +10,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // The Next.js dev badge is useful during development but should not cover the storefront.
+  devIndicators: false,
   allowedDevOrigins: ["127.0.0.1"],
   poweredByHeader: false,
   images: {
