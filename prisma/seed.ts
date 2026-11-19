@@ -67,7 +67,12 @@ async function main() {
   const demoPassword = process.env.DEMO_ADMIN_PASSWORD ?? "VastraanganDemo!2026";
   await prisma.user.upsert({
     where: { email: "admin@vastraangan.demo" },
-    update: {},
+    update: {
+      name: "Demo Administrator",
+      passwordHash: await hash(demoPassword, 12),
+      role: Role.SUPER_ADMIN,
+      isActive: true
+    },
     create: {
       name: "Demo Administrator",
       email: "admin@vastraangan.demo",
